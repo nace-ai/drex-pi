@@ -127,7 +127,8 @@ describe("failure handling", () => {
 	});
 });
 
-test("X-Nace-Client names this package and its version", () => {
+test("X-Nace-Client names this package, without its scope, and its version", () => {
+	// Drex reads X-Nace-Client as name/version and cuts at the first slash, so the scope stays out.
 	const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-	expect(CLIENT).toBe(`${pkg.name}/${pkg.version}`);
+	expect(CLIENT).toBe(`${pkg.name.replace(/^@nace-ai\//, "")}/${pkg.version}`);
 });
