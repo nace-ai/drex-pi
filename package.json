@@ -1,5 +1,5 @@
 {
-  "name": "drex-pi",
+  "name": "@nace-ai/drex-pi",
   "version": "0.1.0",
   "description": "drex_decide tool for the Pi coding agent: ask Drex yes/no, pick-one and score questions and get probabilities back",
   "license": "Apache-2.0",

@@ -5,7 +5,7 @@ A [Pi](https://github.com/earendil-works/pi) extension that gives the agent a `d
 ## Install
 
 ```bash
-pi install npm:drex-pi
+pi install npm:@nace-ai/drex-pi
 export DREX_API_KEY=<your key>
 ```
 
