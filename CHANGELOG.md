@@ -2,7 +2,7 @@
 
 ## 0.2.0 (2026-12-20)
 
-Drex as a Pi classifier: the extension also registers the provider `nace` with the classifier `drex-latest` (text and PNG or JPEG images), so a host that takes a classifier by provider and id can use `nace/drex-latest`. It reads `DREX_API_KEY` and `DREX_BASE_URL`, and sends `X-Nace-Client: drex-pi/0.2.0`.
+Drex as a Pi classifier: the extension also registers the provider `nace` with the classifier `drex-latest` (text and PNG or JPEG images), so a host that takes a classifier by provider and id can use `nace/drex-latest`. It reads `DREX_API_KEY` and `DREX_BASE_URL`, sends `X-Nace-Client: drex-pi/0.2.0`, and states Drex's image and request-size limits in `inputLimits`.
 
 ## 0.1.0 (2026-12-09)
 
