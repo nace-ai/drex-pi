@@ -47,7 +47,7 @@ The tool is marked read-only and not destructive (`annotations`), so a permissio
 
 ## The classifier
 
-The extension registers the provider `nace` with the classifier `drex-latest`, which reads text and PNG or JPEG images. It uses the same `DREX_API_KEY` and `DREX_BASE_URL`. Pi 1.4.0 or later is needed.
+The extension registers the provider `nace` with the classifier `drex-latest`, which reads text and PNG or JPEG images. It uses the same `DREX_API_KEY` and `DREX_BASE_URL`. Its `inputLimits` give Drex's limits: up to 8 images and a request body of 4 MiB, images included. A larger request is refused with HTTP 413. Pi 1.4.0 or later is needed.
 
 A host that loads Pi extensions and takes a classifier setting can then use `nace/drex-latest`. For example, [Pots](https://github.com/Crokily/pi-durable-bot) decides with a classifier whether a group message that does not mention the bot should wake it:
 

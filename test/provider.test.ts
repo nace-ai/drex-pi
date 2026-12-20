@@ -42,6 +42,8 @@ test("nace/drex-latest is a text and image classifier", () => {
 	const { model } = models();
 	expect(model.input).toEqual(["text", "image"]);
 	expect(model.api).toBe("typesafe-system-one");
+	expect(model.inputLimits?.maxRequestBytes).toBe(4 * 1024 * 1024);
+	expect(model.inputLimits?.images?.maxPerRequest).toBe(8);
 });
 
 test("classify posts to DREX_BASE_URL/v1/systemone with the key and X-Nace-Client, and reads the answers", async () => {

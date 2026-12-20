@@ -18,6 +18,11 @@ export const DREX_MODEL: ClassifierModel<"typesafe-system-one"> = {
 	// Drex bills input tokens only: https://console.nace.ai/docs/drex/reference/pricing
 	cost: { input: 0.04, output: 0, cacheRead: 0, cacheWrite: 0 },
 	contextWindow: 262_144,
+	// Drex refuses a request body over 4 MiB, images inline, and scales each image to the area of 1280 x 1280: https://console.nace.ai/docs/drex/guides/drex-max#image-limits
+	inputLimits: {
+		maxRequestBytes: 4 * 1024 * 1024,
+		images: { maxPerRequest: 8, resize: { maxWidth: 1280, maxHeight: 1280, maxBytes: 3 * 1024 * 1024, jpegQuality: 80 } },
+	},
 	headers: { "User-Agent": CLIENT, "X-Nace-Client": CLIENT },
 	// Drex reads images in TypeSafe's base64 `assets` form and needs no opt-in header.
 	compat: { imageInput: "assets", sendImageOptInHeader: false },
