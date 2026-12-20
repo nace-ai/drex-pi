@@ -1,7 +1,7 @@
 {
   "name": "@nace-ai/drex-pi",
-  "version": "0.1.0",
-  "description": "drex_decide tool for the Pi coding agent: ask Drex yes/no, pick-one and score questions and get probabilities back",
+  "version": "0.2.0",
+  "description": "Drex for the Pi coding agent: a drex_decide tool, and Drex as the nace/drex-latest classifier for anything that takes a pi classifier",
   "license": "Apache-2.0",
   "type": "module",
   "keywords": [
@@ -10,6 +10,7 @@
     "pi-coding-agent",
     "drex",
     "nace",
+    "classifier",
     "decision",
     "agent",
     "extension"
@@ -27,15 +28,18 @@
   "files": [
     "index.ts",
     "drex-client.ts",
+    "provider.ts",
     "README.md",
     "LICENSE"
   ],
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
   },
   "devDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
     "typebox": "1.3.27"
   },
   "scripts": {

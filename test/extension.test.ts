@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { Value } from "typebox/value";
+import { CLIENT } from "../drex-client";
 import drexDecide, { Params } from "../index";
 
 const fx = (n: string) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
 
-// The slice of ExtensionAPI the extension uses: it only registers one tool.
+// The slice of ExtensionAPI the extension uses: it registers one tool and one provider.
 type Tool = {
 	name: string;
 	parameters: unknown;
@@ -15,9 +16,14 @@ type Tool = {
 		isError?: boolean;
 	}>;
 };
-function load(): Tool {
+function register() {
 	const tools: Tool[] = [];
-	drexDecide({ registerTool: (t: Tool) => tools.push(t) } as never);
+	const providers: { id: string }[] = [];
+	drexDecide({ registerTool: (t: Tool) => tools.push(t), registerProvider: (p: { id: string }) => providers.push(p) } as never);
+	return { tools, providers };
+}
+function load(): Tool {
+	const { tools } = register();
 	expect(tools.length).toBe(1);
 	return tools[0];
 }
@@ -32,6 +38,10 @@ describe("registration", () => {
 		const tool = load();
 		expect(tool.name).toBe("drex_decide");
 		expect(tool.parameters).toBe(Params);
+	});
+
+	test("registers the nace classifier provider", () => {
+		expect(register().providers.map((p) => p.id)).toEqual(["nace"]);
 	});
 
 	test("the schema accepts every shared fixture request", () => {
@@ -81,7 +91,7 @@ describe("execute", () => {
 			);
 			expect(JSON.parse(out.content[0].text.split("\n").slice(1).join("\n"))).toEqual(res);
 			expect(out.details).toEqual(res);
-			expect(seen).toEqual([{ path: "/v1/systemone", client: "drex-pi/0.1.0", auth: "Bearer test-key" }]);
+			expect(seen).toEqual([{ path: "/v1/systemone", client: CLIENT, auth: "Bearer test-key" }]);
 		} finally {
 			server.stop(true);
 		}

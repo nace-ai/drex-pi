@@ -2,6 +2,7 @@ import type { AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { configFromEnv, decide, type DecideInput, type DrexResponse } from "./drex-client";
+import { naceProvider } from "./provider";
 
 /** The tool's `details`: the full Drex response, or the error message. */
 type Details = DrexResponse | { error: string };
@@ -37,6 +38,7 @@ export const Params = Type.Object({
 });
 
 export default function drexDecide(pi: ExtensionAPI) {
+	pi.registerProvider(naceProvider());
 	pi.registerTool({
 		name: "drex_decide",
 		label: "Drex decide",

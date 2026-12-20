@@ -33,7 +33,7 @@ describe("fixtures pass through unchanged", () => {
 			expect(s.calls[0].url).toBe("http://stub/v1/systemone");
 			const sent = JSON.parse(String(s.calls[0].init.body));
 			expect(sent.questions).toEqual(req.questions);
-			expect((s.calls[0].init.headers as Record<string, string>)["X-Nace-Client"]).toBe("drex-pi/0.1.0");
+			expect((s.calls[0].init.headers as Record<string, string>)["X-Nace-Client"]).toBe(CLIENT);
 		});
 	}
 	test("summary of mixed", () => {
